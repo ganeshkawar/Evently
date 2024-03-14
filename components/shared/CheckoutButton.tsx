@@ -11,6 +11,7 @@ const CheckoutButton = ({ event }: {event: IEvent}) => {
   const {user} = useUser();
   const userId = user?.publicMetadata.userId as string;
   const hasEventFinished = new Date(event.endDateTime) < new Date();
+  const isEventOrganizer = userId === event.organizer._id.toString(); 
 
   return (
     <div className="flex items-center gap-3">
@@ -27,9 +28,11 @@ const CheckoutButton = ({ event }: {event: IEvent}) => {
             </Button>
           </SignedOut> 
 
+          {!isEventOrganizer && (
           <SignedIn>
             <Checkout event={event} userId={userId} />
           </SignedIn>
+          )}
         </>
       )}
 
