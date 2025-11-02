@@ -8,7 +8,7 @@ export const headerLinks = [
     route: '/events/create',
   },
   {
-    label: 'Booking',
+    label: 'Tickets',
     route: '/profile',
   },
 ]
